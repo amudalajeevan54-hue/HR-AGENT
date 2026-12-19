@@ -1,0 +1,36 @@
+# Render Blueprint for HireGenius AI
+# Deploy via: Render Dashboard -> New + -> Blueprint (connect your GitHub repo)
+
+services:
+  - type: web
+    name: hiregenius-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-3.5-flash-lite"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
+      - key: MAX_BATCH_FILES
+        value: "25"
+    # -----------------------------------------------------------------------
+    # Optional Persistent Disk (Requires a Paid Render Web Service Plan):
+    # Render Free Tier uses ephemeral container storage (SQLite & uploads reset
+    # on redeploy or inactivity sleep). To persist SQLite and uploaded resumes
+    # permanently on Render, upgrade plan to `starter` (or higher) and add:
+    #
+    # disk:
+    #   name: hiregenius-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    #
+    # And set environment variable:
+    #   DATA_DIR=/var/data
+    # -----------------------------------------------------------------------

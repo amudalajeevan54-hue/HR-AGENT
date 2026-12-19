@@ -1,0 +1,21 @@
+Senior Python & AI Backend Engineer
+Company: NovaCloud Systems
+Location: Bengaluru / Hybrid
+Job Type: Full-Time
+Experience Level: 3-6 years
+
+Job Overview:
+NovaCloud Systems is seeking a Senior Python & AI Backend Engineer to architect scalable APIs, document intelligence pipelines, and LLM-powered enterprise workflows.
+
+Required Skills & Qualifications:
+- 3+ years of production Python backend engineering experience
+- Strong proficiency with FastAPI, REST APIs, and asynchronous services
+- Hands-on experience with SQL databases (PostgreSQL, SQLite) and schema design
+- Practical experience integrating LLM APIs (Google Gemini, OpenAI, or similar) with structured JSON outputs
+- Experience with Docker, CI/CD, and cloud deployment (AWS or GCP)
+- Bachelor's degree in Computer Science, Software Engineering, or equivalent practical experience
+
+Preferred Skills:
+- Document parsing experience with PyMuPDF or python-docx
+- Pytest automated testing and security best practices (PII redaction, input validation)
+- Experience with React or modern frontend integration

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Screening — HireGenius AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-brain"></i></div>
+        <div class="brand-text">
+          <h1>HireGenius AI</h1>
+          <span>Enterprise Talent Suite</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Recruiter Dashboard</span></a>
+        <a href="screening.html" class="nav-link active"><i class="fa-solid fa-file-circle-check"></i><span>AI Resume Screening</span></a>
+        <a href="candidates.html" class="nav-link"><i class="fa-solid fa-users"></i><span>Candidate Management</span></a>
+        <a href="job-generator.html" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Job Generator &amp; Channels</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ai-status-pill">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiStatusText">Checking AI Engine...</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <h2 class="page-title">Batch AI Resume Screening</h2>
+            <p class="page-subtitle">Upload multiple PDF/DOCX resumes, define job criteria, and rank candidates with explainable Gemini AI</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="candidates.html" class="btn btn-secondary"><i class="fa-solid fa-users"></i> Candidate Pipeline</a>
+        </div>
+      </header>
+
+      <div class="notice-banner">
+        <i class="fa-solid fa-shield-halved" style="margin-top:2px;"></i>
+        <div>
+          <strong>Fairness &amp; Privacy Guardrails Active:</strong> Emails, phone numbers, and protected characteristics are masked prior to AI analysis.
+          Matching scores evaluate documented, job-related criteria only and serve as decision-support metrics, not guarantees of candidate quality.
+        </div>
+      </div>
+
+      <div id="screeningErrorBanner" class="notice-banner error" style="display:none;">
+        <i class="fa-solid fa-circle-exclamation" style="margin-top:2px;"></i>
+        <div id="screeningErrorText"></div>
+      </div>
+
+      <section class="screening-layout">
+        <!-- Left Column: Batch Upload & JD Input -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-cloud-arrow-up"></i> 1. Upload Resumes (PDF / DOCX)</h3>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="batchNameInput">Batch Name (Optional)</label>
+            <input type="text" id="batchNameInput" class="form-control" placeholder="e.g., Senior Backend Engineer — Q4 Cohort" />
+          </div>
+
+          <div class="dropzone" id="resumeDropzone">
+            <div class="dropzone-icon"><i class="fa-solid fa-file-arrow-up"></i></div>
+            <div style="font-weight:600; margin-bottom:4px;">Drag &amp; drop PDF or DOCX resumes here</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">or click to browse multiple files (max 10 MB per file)</div>
+            <input type="file" id="resumeFileInput" multiple accept=".pdf,.docx" style="display:none;" />
+          </div>
+
+          <div class="file-list" id="selectedFileList"></div>
+
+          <div style="display:flex; gap:10px; margin-top:14px; margin-bottom:22px;">
+            <button type="button" class="btn btn-secondary" id="uploadOnlyBtn" style="flex:1;">
+              <i class="fa-solid fa-upload"></i> Upload Resumes
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="clearFilesBtn">Clear</button>
+          </div>
+
+          <div id="uploadedBatchStatus" style="display:none; margin-bottom:18px;" class="notice-banner">
+            <i class="fa-solid fa-check-circle"></i>
+            <span id="uploadedBatchText"></span>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border-subtle); margin:18px 0;" />
+
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3 class="card-title"><i class="fa-solid fa-file-lines"></i> 2. Job Description</h3>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="savedJobSelect">Load Saved Job Description (Optional)</label>
+            <select id="savedJobSelect" class="form-control">
+              <option value="">-- Paste or upload a new Job Description --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="jdFileInput">Or Upload JD File (.pdf, .docx, .txt)</label>
+            <input type="file" id="jdFileInput" class="form-control" accept=".pdf,.docx,.txt" style="padding:8px 12px;" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="jdTextarea">Paste Job Description</label>
+            <textarea id="jdTextarea" class="form-control" placeholder="Paste the full job title, required skills, experience, and qualifications here..."></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="runScreeningBtn" style="width:100%; padding:13px;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze &amp; Rank Candidates with Gemini AI
+          </button>
+        </div>
+
+        <!-- Right Column: Ranked Results -->
+        <div>
+          <div class="glass-card" id="resultsSummaryCard" style="display:none; margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div>
+                <h3 class="card-title" id="resultsRoleTitle"><i class="fa-solid fa-trophy"></i> Screening Results</h3>
+                <p style="font-size:13px; color:var(--text-secondary); margin-top:4px;" id="resultsMetaText"></p>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <span class="badge badge-ai" id="resultsAvgBadge">Avg Score: 0%</span>
+                <a href="candidates.html" class="btn btn-secondary btn-sm">Open Pipeline</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card loading-overlay" id="screeningLoader">
+            <div class="spinner"></div>
+            <div>
+              <h3 style="font-size:17px;">Gemini AI is Evaluating Candidates...</h3>
+              <p style="font-size:13.5px; color:var(--text-secondary); margin-top:4px;" id="loaderStageText">
+                Extracting structured requirements, masking PII, and scoring documented qualifications...
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card empty-state" id="screeningEmptyState">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <h3>Ready for Batch Resume Screening</h3>
+            <p>
+              Upload one or more PDF/DOCX resumes on the left, provide a Job Description, and run Gemini AI to generate explainable candidate rankings and tailored interview questions.
+            </p>
+            <div id="pendingQueueNotice" style="font-size:13px; color:var(--accent-cyan);"></div>
+          </div>
+
+          <div id="screeningResultsList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/screening.js"></script>
+</body>
+</html>

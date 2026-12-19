@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Management — HireGenius AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-brain"></i></div>
+        <div class="brand-text">
+          <h1>HireGenius AI</h1>
+          <span>Enterprise Talent Suite</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Recruiter Dashboard</span></a>
+        <a href="screening.html" class="nav-link"><i class="fa-solid fa-file-circle-check"></i><span>AI Resume Screening</span></a>
+        <a href="candidates.html" class="nav-link active"><i class="fa-solid fa-users"></i><span>Candidate Management</span></a>
+        <a href="job-generator.html" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Job Generator &amp; Channels</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ai-status-pill">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiStatusText">Checking AI Engine...</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <h2 class="page-title">Candidate Management</h2>
+            <p class="page-subtitle">Search, filter by score, review AI evaluations, update hiring status, and manage recruiter notes</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="screening.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Screen More Resumes</a>
+        </div>
+      </header>
+
+      <section class="glass-card" style="margin-bottom:20px;">
+        <div class="filter-bar">
+          <div style="flex:2; min-width:220px;">
+            <input type="text" id="candidateSearchInput" class="form-control" placeholder="Search by candidate name, ID (HG-0001), skill, or job role..." />
+          </div>
+          <div style="min-width:165px;">
+            <select id="statusFilterSelect" class="form-control">
+              <option value="All">All Statuses</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Analysed">Analysed</option>
+              <option value="Manual Review">Manual Review</option>
+              <option value="Pending Analysis">Pending Analysis</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div style="min-width:165px;">
+            <select id="scoreFilterSelect" class="form-control">
+              <option value="">All Scores</option>
+              <option value="80">80% and above</option>
+              <option value="65">65% and above</option>
+              <option value="50">50% and above</option>
+              <option value="under50">Below 50%</option>
+            </select>
+          </div>
+          <div style="min-width:165px;">
+            <select id="sortSelect" class="form-control">
+              <option value="score_desc">Sort: Highest Score</option>
+              <option value="score_asc">Sort: Lowest Score</option>
+              <option value="newest">Sort: Newest Uploaded</option>
+              <option value="name">Sort: Name (A-Z)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset</button>
+        </div>
+
+        <div id="candidatesEmptyState" class="empty-state" style="display:none;">
+          <i class="fa-solid fa-folder-open"></i>
+          <h3>No Candidates Found</h3>
+          <p>Upload PDF or DOCX resumes in the AI Resume Screening workspace to build your candidate pipeline.</p>
+          <a href="screening.html" class="btn btn-primary">Go to AI Resume Screening</a>
+        </div>
+
+        <div class="table-wrap" id="candidatesTableWrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Candidate</th>
+                <th>Target Role</th>
+                <th>Top Skills</th>
+                <th>Exp.</th>
+                <th>Match Score</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="candidatesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Candidate Detail Modal -->
+  <div class="modal-backdrop" id="candidateModal">
+    <div class="modal-panel">
+      <div class="card-header" style="margin-bottom:14px;">
+        <div>
+          <span class="badge badge-ai" id="modalCandidateCode">HG-0000</span>
+          <h3 style="font-size:21px; margin-top:6px;" id="modalCandidateName">Candidate Name</h3>
+          <p style="font-size:13px; color:var(--text-secondary);" id="modalCandidateMeta"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeModalBtn"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+
+      <div id="modalBodyContent"></div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/candidates.js"></script>
+</body>
+</html>

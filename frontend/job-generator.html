@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Generator &amp; Platforms — HireGenius AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-brain"></i></div>
+        <div class="brand-text">
+          <h1>HireGenius AI</h1>
+          <span>Enterprise Talent Suite</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Recruiter Dashboard</span></a>
+        <a href="screening.html" class="nav-link"><i class="fa-solid fa-file-circle-check"></i><span>AI Resume Screening</span></a>
+        <a href="candidates.html" class="nav-link"><i class="fa-solid fa-users"></i><span>Candidate Management</span></a>
+        <a href="job-generator.html" class="nav-link active"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Job Generator &amp; Channels</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ai-status-pill">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiStatusText">Checking AI Engine...</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <h2 class="page-title">AI Job Description Generator &amp; Platform Advisor</h2>
+            <p class="page-subtitle">Draft structured, inclusive Job Descriptions with Gemini and get tailored hiring channel guidance</p>
+          </div>
+        </div>
+      </header>
+
+      <div id="jobErrorBanner" class="notice-banner error" style="display:none;">
+        <i class="fa-solid fa-circle-exclamation" style="margin-top:2px;"></i>
+        <div id="jobErrorText"></div>
+      </div>
+
+      <section class="screening-layout">
+        <!-- Left Column: Inputs -->
+        <form class="glass-card" id="jobGeneratorForm">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-pen-ruler"></i> Role Specifications</h3>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="jgTitle">Job Title *</label>
+            <input type="text" id="jgTitle" class="form-control" required placeholder="e.g., Senior Python Backend Engineer" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="jgCompany">Company Name *</label>
+              <input type="text" id="jgCompany" class="form-control" required placeholder="e.g., NovaCloud Systems" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jgExperience">Experience Level *</label>
+              <select id="jgExperience" class="form-control" required>
+                <option value="Internship / Fresher (0-1 years)">Internship / Fresher (0-1 yrs)</option>
+                <option value="Junior (1-3 years)">Junior (1-3 yrs)</option>
+                <option value="Mid-Level (3-5 years)" selected>Mid-Level (3-5 yrs)</option>
+                <option value="Senior (5-8 years)">Senior (5-8 yrs)</option>
+                <option value="Staff / Principal (8+ years)">Staff / Principal (8+ yrs)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="jgSkills">Required Skills (comma-separated) *</label>
+            <input type="text" id="jgSkills" class="form-control" required placeholder="e.g., Python, FastAPI, SQL, Docker, AWS, REST APIs" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="jgSalary">Salary Range</label>
+              <input type="text" id="jgSalary" class="form-control" placeholder="e.g., $120,000 - $150,000 / year" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jgLocation">Location *</label>
+              <input type="text" id="jgLocation" class="form-control" required placeholder="e.g., Bengaluru / Hybrid" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="jgType">Job Type *</label>
+            <select id="jgType" class="form-control" required>
+              <option value="Full-Time" selected>Full-Time</option>
+              <option value="Part-Time">Part-Time</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+              <option value="Remote Full-Time">Remote Full-Time</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="generateJdBtn" style="width:100%; padding:13px;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Job Description with Gemini
+          </button>
+        </form>
+
+        <!-- Right Column: Editable JD & Actions -->
+        <div>
+          <div class="glass-card loading-overlay" id="jobLoader">
+            <div class="spinner"></div>
+            <div>
+              <h3 style="font-size:17px;" id="jobLoaderTitle">Generating Job Description...</h3>
+              <p style="font-size:13.5px; color:var(--text-secondary);">Gemini AI is structuring responsibilities, qualifications, and benefits.</p>
+            </div>
+          </div>
+
+          <div class="glass-card" id="jdEditorCard">
+            <div class="card-header" style="flex-wrap:wrap;">
+              <h3 class="card-title"><i class="fa-solid fa-file-contract"></i> Generated Job Description</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="regenerateJdBtn" disabled><i class="fa-solid fa-rotate"></i> Regenerate</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="saveJdEditsBtn" disabled><i class="fa-solid fa-floppy-disk"></i> Save Edits</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="copyJdBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+                <button type="button" class="btn btn-primary btn-sm" id="useForScreeningBtn"><i class="fa-solid fa-arrow-right"></i> Use in Screening</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="generatedTitleInput">Professional Job Title (Editable)</label>
+              <input type="text" id="generatedTitleInput" class="form-control" placeholder="Generated title will appear here..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="generatedJdTextarea">Full Job Description Document (Editable — or paste any JD below to get platform recommendations)</label>
+              <textarea id="generatedJdTextarea" class="form-control" style="min-height:330px; font-family:inherit;" placeholder="Fill out the form on the left and click 'Generate Job Description with Gemini', or paste an existing JD here..."></textarea>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <span style="font-size:12.5px; color:var(--text-muted);" id="jdSavedBadge">Not yet saved to database</span>
+              <button type="button" class="btn btn-primary" id="recommendPlatformsBtn">
+                <i class="fa-solid fa-compass"></i> Recommend Job Platforms
+              </button>
+            </div>
+          </div>
+
+          <!-- Platform Recommendations Section -->
+          <div class="glass-card" id="platformResultsCard" style="margin-top:20px; display:none;">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-bullhorn"></i> Recruitment Platform Recommendations</h3>
+              <span class="badge badge-review">Manual Posting Required</span>
+            </div>
+
+            <div class="notice-banner warning" id="platformDisclaimerBox">
+              <i class="fa-solid fa-circle-info" style="margin-top:2px;"></i>
+              <div id="platformDisclaimerText"></div>
+            </div>
+
+            <div class="platform-grid" id="platformGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/job-generator.js"></script>
+</body>
+</html>

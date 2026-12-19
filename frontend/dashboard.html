@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruiter Dashboard — HireGenius AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-brain"></i></div>
+        <div class="brand-text">
+          <h1>HireGenius AI</h1>
+          <span>Enterprise Talent Suite</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+        <a href="dashboard.html" class="nav-link active"><i class="fa-solid fa-chart-line"></i><span>Recruiter Dashboard</span></a>
+        <a href="screening.html" class="nav-link"><i class="fa-solid fa-file-circle-check"></i><span>AI Resume Screening</span></a>
+        <a href="candidates.html" class="nav-link"><i class="fa-solid fa-users"></i><span>Candidate Management</span></a>
+        <a href="job-generator.html" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Job Generator &amp; Channels</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ai-status-pill">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiStatusText">Checking AI Engine...</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <h2 class="page-title">Recruiter Analytics Dashboard</h2>
+            <p class="page-subtitle">Real-time recruitment metrics powered by SQLite and Gemini screening evaluations</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="refreshDashboardBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <a href="screening.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Screening Batch</a>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Total Resumes Uploaded</span><i class="fa-solid fa-file-pdf" style="color:var(--accent-cyan)"></i></div>
+          <div class="kpi-value" id="statTotalUploaded">0</div>
+          <div class="kpi-foot">All candidate profiles in DB</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Total Resumes Analysed</span><i class="fa-solid fa-wand-sparkles" style="color:var(--accent-purple)"></i></div>
+          <div class="kpi-value" id="statTotalAnalysed">0</div>
+          <div class="kpi-foot">Scored against job criteria</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Shortlisted Candidates</span><i class="fa-solid fa-circle-check" style="color:var(--success)"></i></div>
+          <div class="kpi-value" id="statShortlisted">0</div>
+          <div class="kpi-foot">Approved by recruiter</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Average Matching Score</span><i class="fa-solid fa-percent" style="color:var(--accent-blue)"></i></div>
+          <div class="kpi-value" id="statAvgScore">0%</div>
+          <div class="kpi-foot">Across analysed candidates</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Needing Manual Review</span><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning)"></i></div>
+          <div class="kpi-value" id="statManualReview">0</div>
+          <div class="kpi-foot">Borderline or flagged resumes</div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid-2">
+        <div class="glass-card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-ranking-star"></i> Candidate Ranking Chart</h3>
+            <a href="candidates.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div class="chart-wrap" id="rankingChartWrap">
+            <canvas id="rankingChart"></canvas>
+          </div>
+          <div class="empty-state" id="rankingEmpty" style="display:none; padding:28px 14px;">
+            <i class="fa-solid fa-chart-column"></i>
+            <h3>No Screening Scores Yet</h3>
+            <p>Upload resumes and run AI screening to visualize candidate rankings.</p>
+            <a href="screening.html" class="btn btn-primary btn-sm">Run Screening</a>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-tags"></i> Skills Distribution</h3>
+            <span class="badge badge-ai">Top Extracted Skills</span>
+          </div>
+          <div class="chart-wrap" id="skillsChartWrap">
+            <canvas id="skillsChart"></canvas>
+          </div>
+          <div class="empty-state" id="skillsEmpty" style="display:none; padding:28px 14px;">
+            <i class="fa-solid fa-cubes"></i>
+            <h3>No Skills Data Yet</h3>
+            <p>Candidate skills extracted from uploaded PDF and DOCX resumes will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid-2">
+        <div class="glass-card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Screening Activity</h3>
+          </div>
+          <div id="recentActivityContainer"></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fa-solid fa-briefcase"></i> Recent Job Descriptions &amp; Quick Actions</h3>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <a href="screening.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-upload"></i> Upload Resumes</a>
+            <a href="job-generator.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate JD</a>
+            <a href="candidates.html?status=Manual%20Review" class="btn btn-warning btn-sm"><i class="fa-solid fa-user-clock"></i> Manual Review Queue</a>
+          </div>
+          <div id="recentJobsContainer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireGenius AI — Intelligent HR Recruitment Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-brain"></i></div>
+        <div class="brand-text">
+          <h1>HireGenius AI</h1>
+          <span>Enterprise Talent Suite</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+        <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Recruiter Dashboard</span></a>
+        <a href="screening.html" class="nav-link"><i class="fa-solid fa-file-circle-check"></i><span>AI Resume Screening</span></a>
+        <a href="candidates.html" class="nav-link"><i class="fa-solid fa-users"></i><span>Candidate Management</span></a>
+        <a href="job-generator.html" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Job Generator &amp; Channels</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ai-status-pill">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiStatusText">Checking AI Engine...</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <h2 class="page-title">Intelligent Recruitment Command Center</h2>
+            <p class="page-subtitle">Explainable AI candidate screening, structured job architecture, and pipeline governance</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="job-generator.html" class="btn btn-secondary"><i class="fa-solid fa-plus"></i> Generate Job Description</a>
+          <a href="screening.html" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Start Resume Screening</a>
+        </div>
+      </header>
+
+      <section class="hero-banner">
+        <span class="hero-tag"><i class="fa-solid fa-shield-halved"></i> Bias-Aware &amp; Privacy-First AI Screening</span>
+        <h2 class="hero-title">Screen Batches of Resumes in Seconds with <span class="gradient-text">Explainable Gemini Intelligence</span></h2>
+        <p class="hero-desc">
+          Upload multiple PDF and DOCX resumes, evaluate documented job-related skills and experience against your Job Description,
+          generate tailored interview questions, and manage every hiring stage in one unified SQLite-backed workspace.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="screening.html" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> Screen Resumes Now</a>
+          <a href="dashboard.html" class="btn btn-secondary"><i class="fa-solid fa-chart-pie"></i> Open Live Dashboard</a>
+          <a href="candidates.html" class="btn btn-secondary"><i class="fa-solid fa-user-check"></i> Review Candidates</a>
+        </div>
+      </section>
+
+      <section class="kpi-grid" id="homeKpiGrid">
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Resumes Uploaded</span><i class="fa-solid fa-file-arrow-up" style="color:var(--accent-cyan)"></i></div>
+          <div class="kpi-value" id="homeTotalUploaded">0</div>
+          <div class="kpi-foot">Stored securely in SQLite</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Resumes Analysed</span><i class="fa-solid fa-microchip" style="color:var(--accent-purple)"></i></div>
+          <div class="kpi-value" id="homeTotalAnalysed">0</div>
+          <div class="kpi-foot">Evaluated by Gemini AI</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Shortlisted</span><i class="fa-solid fa-star" style="color:var(--success)"></i></div>
+          <div class="kpi-value" id="homeShortlisted">0</div>
+          <div class="kpi-foot">Ready for interviews</div>
+        </div>
+        <div class="glass-card kpi-card">
+          <div class="kpi-label"><span>Average Match Score</span><i class="fa-solid fa-gauge-high" style="color:var(--accent-blue)"></i></div>
+          <div class="kpi-value" id="homeAvgScore">0%</div>
+          <div class="kpi-foot">Criteria-based alignment</div>
+        </div>
+      </section>
+
+      <section class="feature-grid">
+        <a href="screening.html" class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h3>Batch AI Resume Screening</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary);">
+            Extract skills, experience, projects, education, and certifications from PDF &amp; DOCX resumes and rank candidates with explainable score breakdowns.
+          </p>
+        </a>
+
+        <a href="job-generator.html" class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-file-signature"></i></div>
+          <h3>AI Job Generator &amp; Channels</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary);">
+            Draft structured, inclusive job descriptions with Gemini and receive channel strategy across LinkedIn, Naukri, Indeed, Internshala, and Wellfound.
+          </p>
+        </a>
+
+        <a href="candidates.html" class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+          <h3>Candidate Pipeline Control</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary);">
+            Search, filter by matching score, shortlist, reject, flag for manual review, record recruiter notes, and permanently purge candidate data on demand.
+          </p>
+        </a>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+          <h3>Privacy &amp; Compliance Built-In</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary);">
+            Emails, phone numbers, and demographic fields are masked prior to Gemini analysis. Protected traits are never used in scoring or ranking.
+          </p>
+        </div>
+      </section>
+
+      <div class="notice-banner" id="systemHealthNotice">
+        <i class="fa-solid fa-circle-info" style="margin-top:2px;"></i>
+        <div id="systemHealthDetail">Verifying backend API, database, and Gemini configuration...</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { apiFetch, animateValue, escapeHtml } = window.HireGenius;
+      const notice = document.getElementById("systemHealthNotice");
+      const detail = document.getElementById("systemHealthDetail");
+
+      try {
+        const [health, stats] = await Promise.all([
+          apiFetch("/api/health"),
+          apiFetch("/api/dashboard/stats"),
+        ]);
+
+        animateValue(document.getElementById("homeTotalUploaded"), stats.total_resumes_uploaded);
+        animateValue(document.getElementById("homeTotalAnalysed"), stats.total_resumes_analysed);
+        animateValue(document.getElementById("homeShortlisted"), stats.shortlisted_candidates);
+        animateValue(document.getElementById("homeAvgScore"), stats.average_matching_score, "%", 1);
+
+        if (health.ai_connected) {
+          const storageNote = health.storage_warning
+            ? ` <span style="color:#fbbf24;">Note: ${escapeHtml(health.storage_warning)}</span>`
+            : "";
+          detail.innerHTML = `<strong>Gemini API Connected:</strong> SQLite database connected, upload storage active (<code>${escapeHtml(health.storage_mode || "local")}</code>), and live Google Gemini verification passed (<code>${escapeHtml(health.gemini_model)}</code>).${storageNote}`;
+        } else if (!health.ai_key_present) {
+          notice.className = "notice-banner warning";
+          detail.innerHTML = `<strong>API Key Not Configured:</strong> Backend and SQLite are running, but <code>GEMINI_API_KEY</code> is not set in <code>HireGenius-AI/.env</code>. Set a valid key to run live AI screening, JD generation, and platform recommendations.`;
+        } else {
+          notice.className = "notice-banner error";
+          detail.innerHTML = `<strong>${escapeHtml(health.ai_status_label || "Gemini Connection Failed")}:</strong> ${escapeHtml(health.ai_error || "Live connection test failed.")}`;
+        }
+      } catch (err) {
+        notice.className = "notice-banner error";
+        detail.innerHTML = `<strong>Backend Unreachable:</strong> ${escapeHtml(err.message)}. Start the FastAPI server from <code>HireGenius-AI/backend</code> using <code>uvicorn main:app --reload</code>.`;
+      }
+    });
+  </script>
+</body>
+</html>
