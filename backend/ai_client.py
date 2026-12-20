@@ -122,7 +122,8 @@ def get_gemini_model() -> str:
 def sanitize_error_text(text: str) -> str:
     """Redact anything resembling an API key or bearer token from error text."""
     redacted = re.sub(r"AIza[0-9A-Za-z_-]{16,}", "[REDACTED_KEY]", text)
-    redacted = re.sub(r"key=[0-9A-Za-z_-]+", "key=[REDACTED]", redacted, flags=re.IGNORECASE)
+    redacted = re.sub(r"AQ\.[0-9A-Za-z._-]{20,}", "[REDACTED_KEY]", redacted)
+    redacted = re.sub(r"key=[0-9A-Za-z._-]+", "key=[REDACTED]", redacted, flags=re.IGNORECASE)
     redacted = re.sub(r"Bearer\s+[0-9A-Za-z._-]+", "Bearer [REDACTED]", redacted, flags=re.IGNORECASE)
     return redacted[:400]
 
