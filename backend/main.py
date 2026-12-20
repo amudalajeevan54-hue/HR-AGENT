@@ -17,7 +17,7 @@ if str(_BACKEND_DIR) not in sys.path:
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -152,7 +152,7 @@ class PlatformRecommendRequest(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health_check(refresh: bool = Query(default=False)) -> dict[str, Any]:
     """Verify backend, SQLite database, upload storage, and live Gemini API connectivity without exposing secrets."""
     db_ok = False
@@ -1136,11 +1136,35 @@ if (FRONTEND_DIR / "css").is_dir():
     app.mount("/css", StaticFiles(directory=str(FRONTEND_DIR / "css")), name="css")
 if (FRONTEND_DIR / "js").is_dir():
     app.mount("/js", StaticFiles(directory=str(FRONTEND_DIR / "js")), name="js")
+if FRONTEND_DIR.is_dir():
+    app.mount("/frontend", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
 
 
-@app.get("/")
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> Response:
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06b6d4"/>'
+        '</linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/>'
+        '<text x="50%" y="56%" text-anchor="middle" fill="#fff" font-size="34" font-family="sans-serif" font-weight="bold">H</text>'
+        '</svg>'
+    )
+    return Response(content=svg, media_type="image/svg+xml")
+
+
+@app.api_route("/", methods=["GET", "HEAD"])
 def serve_index() -> FileResponse:
     return FileResponse(str(FRONTEND_DIR / "index.html"))
+
+
+@app.get("/{page_name}/", include_in_schema=False)
+def redirect_trailing_slash(page_name: str) -> RedirectResponse:
+    clean_name = page_name.removesuffix(".html")
+    allowed = {"index", "dashboard", "screening", "candidates", "job-generator"}
+    if clean_name not in allowed:
+        raise HTTPException(status_code=404, detail="Page not found.")
+    return RedirectResponse(url=f"/{clean_name}.html", status_code=307)
 
 
 @app.get("/{page_name}.html")

@@ -96,14 +96,44 @@ def test_health_and_empty_dashboard(isolated_env):
 
 def test_frontend_pages_served(isolated_env):
     client = TestClient(main.app)
-    for route in ["/", "/index.html", "/dashboard.html", "/screening.html", "/candidates.html", "/job-generator.html"]:
+    routes = [
+        "/",
+        "/index.html",
+        "/dashboard.html",
+        "/screening.html",
+        "/candidates.html",
+        "/job-generator.html",
+        "/index",
+        "/dashboard",
+        "/screening",
+        "/candidates",
+        "/job-generator",
+        "/frontend/index.html",
+        "/dashboard/",
+    ]
+    for route in routes:
         resp = client.get(route)
-        assert resp.status_code == 200
+        assert resp.status_code == 200, f"Route {route} failed with {resp.status_code}"
         assert "HireGenius AI" in resp.text
 
-    for asset in ["/css/style.css", "/js/common.js", "/js/dashboard.js", "/js/screening.js", "/js/candidates.js", "/js/job-generator.js"]:
+    for head_route in ["/", "/api/health"]:
+        h_resp = client.head(head_route)
+        assert h_resp.status_code == 200, f"HEAD {head_route} failed with {h_resp.status_code}"
+
+    fav = client.get("/favicon.ico")
+    assert fav.status_code == 200
+
+    for asset in [
+        "/css/style.css",
+        "/js/common.js",
+        "/js/dashboard.js",
+        "/js/screening.js",
+        "/js/candidates.js",
+        "/js/job-generator.js",
+        "/frontend/css/style.css",
+    ]:
         resp = client.get(asset)
-        assert resp.status_code == 200
+        assert resp.status_code == 200, f"Asset {asset} failed with {resp.status_code}"
 
 
 def test_batch_resume_upload_validation_and_extraction(isolated_env):

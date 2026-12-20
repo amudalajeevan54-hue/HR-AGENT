@@ -1,0 +1,1 @@
+"""HireGenius AI backend package."""
